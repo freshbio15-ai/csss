@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Personal CS2 Landing Page — Inventory & Premier Stats" />
+  <title>CS2 Profile — Skins & Stats</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+
+  <!-- ══════════════ BACKGROUND ══════════════ -->
+  <div id="bg-container">
+    <div id="bg-image" class="bg-active" style="background-image: url('/maps/ancient.png')"></div>
+    <div id="bg-image-next"></div>
+    <div id="bg-overlay"></div>
+  </div>
+
+  <!-- ══════════════ MAP SELECTOR (side strip) ══════════════ -->
+  <nav id="map-selector" aria-label="Map background selector">
+    <div class="map-thumb active" data-map="ancient" id="map-btn-ancient">
+      <img src="/maps/ancient.png" alt="Ancient" />
+      <span>Ancient</span>
+    </div>
+    <div class="map-thumb" data-map="nuke" id="map-btn-nuke">
+      <img src="/maps/nuke.png" alt="Nuke" />
+      <span>Nuke</span>
+    </div>
+    <div class="map-thumb" data-map="mirage" id="map-btn-mirage">
+      <img src="/maps/mirage.png" alt="Mirage" />
+      <span>Mirage</span>
+    </div>
+    <div class="map-thumb" data-map="inferno" id="map-btn-inferno">
+      <img src="/maps/inferno.png" alt="Inferno" />
+      <span>Inferno</span>
+    </div>
+    <div class="map-thumb" data-map="dust2" id="map-btn-dust2">
+      <img src="/maps/dust2.png" alt="Dust II" />
+      <span>Dust II</span>
+    </div>
+  </nav>
+
+  <!-- ══════════════ MAIN CONTENT ══════════════ -->
+  <main id="app">
+
+    <!-- ─── Steam ID Input ─── -->
+    <section id="login-section" class="glass-panel">
+      <div class="cs2-logo">CS2</div>
+      <h1>PLAYER PROFILE</h1>
+      <p class="subtitle">Enter your Steam64 ID to load your inventory and stats</p>
+      <div class="input-group" id="steamid-input-group">
+        <input
+          type="text"
+          id="steamid-input"
+          placeholder="76561198XXXXXXXXX"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button id="load-btn" type="button">
+          <span class="btn-text">LOAD PROFILE</span>
+          <span class="btn-loader" hidden></span>
+        </button>
+      </div>
+      <p id="login-error" class="error-text" hidden></p>
+      <p class="hint-text">Find your ID at <a href="https://steamid.io" target="_blank" rel="noopener">steamid.io</a></p>
+    </section>
+
+    <!-- ─── Profile Section ─── -->
+    <section id="profile-section" class="glass-panel" hidden>
+      <div id="profile-header">
+        <div id="profile-avatar-wrap">
+          <img id="profile-avatar" src="" alt="Avatar" />
+          <span id="profile-status" class="status-badge"></span>
+        </div>
+        <div id="profile-info">
+          <h1 id="profile-name"></h1>
+          <p id="profile-id" class="mono"></p>
+        </div>
+        <button id="logout-btn" type="button" title="Change profile">✕</button>
+      </div>
+    </section>
+
+    <!-- ─── Premier Stats ─── -->
+    <section id="stats-section" hidden>
+      <h2 class="section-title">
+        <span class="title-icon">⚡</span> Premier Stats
+      </h2>
+      <div id="stats-grid">
+        <div class="stat-card premier-rating glass-panel" id="stat-rating">
+          <span class="stat-label">PREMIER RATING</span>
+          <span class="stat-value" id="stat-rating-val">—</span>
+        </div>
+        <div class="stat-card glass-panel" id="stat-kd">
+          <span class="stat-label">K/D RATIO</span>
+          <span class="stat-value" id="stat-kd-val">—</span>
+        </div>
+        <div class="stat-card glass-panel" id="stat-adr">
+          <span class="stat-label">ADR</span>
+          <span class="stat-value" id="stat-adr-val">—</span>
+        </div>
+        <div class="stat-card glass-panel" id="stat-hs">
+          <span class="stat-label">HS %</span>
+          <span class="stat-value" id="stat-hs-val">—</span>
+        </div>
+        <div class="stat-card glass-panel" id="stat-winrate">
+          <span class="stat-label">WIN RATE</span>
+          <span class="stat-value" id="stat-winrate-val">—</span>
+        </div>
+        <div class="stat-card glass-panel" id="stat-matches">
+          <span class="stat-label">MATCHES</span>
+          <span class="stat-value" id="stat-matches-val">—</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Match History ─── -->
+    <section id="matches-section" hidden>
+      <h2 class="section-title">
+        <span class="title-icon">📋</span> Recent Matches
+      </h2>
+      <div id="matches-list"></div>
+    </section>
+
+    <!-- ─── Inventory ─── -->
+    <section id="inventory-section" hidden>
+      <h2 class="section-title">
+        <span class="title-icon">🎒</span> Inventory
+        <span id="inventory-count" class="badge"></span>
+      </h2>
+      <div id="inventory-filters">
+        <button class="filter-btn active" data-filter="all" id="filter-all">All</button>
+        <button class="filter-btn" data-filter="Knife" id="filter-knife">Knives</button>
+        <button class="filter-btn" data-filter="Gloves" id="filter-gloves">Gloves</button>
+        <button class="filter-btn" data-filter="Rifle" id="filter-rifle">Rifles</button>
+        <button class="filter-btn" data-filter="Pistol" id="filter-pistol">Pistols</button>
+        <button class="filter-btn" data-filter="SMG" id="filter-smg">SMGs</button>
+        <button class="filter-btn" data-filter="Shotgun" id="filter-shotgun">Shotguns</button>
+        <button class="filter-btn" data-filter="Sniper Rifle" id="filter-sniper">Snipers</button>
+        <button class="filter-btn" data-filter="Machinegun" id="filter-machinegun">MGs</button>
+      </div>
+      <div id="inventory-grid"></div>
+    </section>
+
+  </main>
+
+  <!-- ─── Skin Modal ─── -->
+  <div id="skin-modal" class="modal-overlay" hidden>
+    <div class="modal-content glass-panel">
+      <button id="modal-close" class="modal-close-btn">✕</button>
+      <img id="modal-skin-img" src="" alt="" />
+      <h3 id="modal-skin-name"></h3>
+      <div id="modal-skin-details"></div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
