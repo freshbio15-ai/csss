@@ -8,7 +8,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 dotenv.config({ path: join(__dirname, '.env') });
 
 const app = express();
-const PORT = 3001;
+const PORT = process.env.PORT || 3001;
 
 app.use(cors({ origin: ['http://localhost:5173', 'http://localhost:4173'] }));
 app.use(express.json());
@@ -203,11 +203,19 @@ app.get('/api/matches/:steamid', async (req, res) => {
     setCache(cacheKey, data);
     res.json(data);
   } catch (err) {
-    console.error('Leetify matches error:', err.message);
-    res.status(500).json({ error: 'Failed to fetch match history' });
+    res.status(500).json({ error: err.message });
   }
 });
 
+// ─── Production Static Serving ─────────────────────────────────────
+// Serve frontend dist/ files directly
+app.use(express.static(join(__dirname, '../dist')));
+
+// SPA Catch-all: Send index.html for any unknown paths
+app.get('*', (req, res) => {
+  res.sendFile(join(__dirname, '../dist/index.html'));
+});
+
 app.listen(PORT, () => {
-  console.log(`🎮 CS2 Landing API running on http://localhost:${PORT}`);
+  console.log(`🎮 CS2 Landing API running on port ${PORT}`);
 });
